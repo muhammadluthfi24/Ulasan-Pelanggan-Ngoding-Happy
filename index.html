@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ulasan Pelanggan - Ngoding Happy</title>
+  <title>Minta Ulasan - Ngoding Happy</title>
   <style>
     body {
       font-family: 'Poppins', sans-serif;
-      background: linear-gradient(135deg, #3b82f6, #9333ea);
+      background: linear-gradient(135deg, #06b6d4, #3b82f6);
       display: flex;
       justify-content: center;
       align-items: center;
@@ -20,7 +20,7 @@
       padding: 30px;
       border-radius: 20px;
       box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-      width: 350px;
+      width: 360px;
       text-align: center;
     }
 
@@ -32,6 +32,7 @@
     p {
       color: #555;
       margin-bottom: 20px;
+      font-size: 14px;
     }
 
     .stars {
@@ -39,7 +40,7 @@
       justify-content: center;
       gap: 5px;
       margin-bottom: 20px;
-      direction: rtl; /* agar bintang ke-5 muncul di kiri */
+      direction: rtl;
     }
 
     .stars input {
@@ -47,7 +48,7 @@
     }
 
     .stars label {
-      font-size: 30px;
+      font-size: 32px;
       color: #ccc;
       cursor: pointer;
       transition: color 0.2s;
@@ -92,8 +93,9 @@
 </head>
 <body>
   <div class="review-container">
-    <h2>⭐ Ulasan Anda ⭐</h2>
-    <p>Terima kasih telah order di <b>Ngoding Happy</b>! Beri rating dan ulasan Anda.</p>
+    <h2>💬 Minta Ulasan Pelanggan</h2>
+    <p>Terima kasih sudah order di <b>Ngoding Happy!</b><br>
+    Yuk bantu kami berkembang dengan memberi ulasan ⭐</p>
 
     <form id="reviewForm">
       <div class="stars">
@@ -122,4 +124,16 @@
       const rating = document.querySelector('input[name="rating"]:checked');
 
       if (!rating) {
-        alert("Silakan beri rating bintang terlebih
+        alert("Silakan beri rating bintang terlebih dahulu ⭐");
+        return;
+      }
+
+      const pesan = `Halo Ngoding Happy!%0A%0A*Ulasan Baru dari Pelanggan*%0A👤 Nama: ${nama}%0A⭐ Rating: ${rating.value} Bintang%0A💬 Komentar: ${komentar}`;
+      const nomorWA = "6289685300320"; // nomor tanpa +
+      const url = `https://wa.me/${nomorWA}?text=${pesan}`;
+
+      window.open(url, "_blank");
+    });
+  </script>
+</body>
+</html>
